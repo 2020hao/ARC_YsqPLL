@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PATTERNS = [
     "docs/REPRODUCE.md",
     "docs/EXPERIMENTS.md",
+    "docs/USER_EXPERIMENT_AUDIT.md",
+    "releases/user_table04/metrics.csv",
     "releases/four_baselines/metrics.csv",
     "scripts/bench/**/*.py",
     "configs/bench/server.json",

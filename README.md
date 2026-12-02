@@ -1,10 +1,12 @@
 # ARC_YsqPLL
 
-**批量实验入口**　[实验运行手册](docs/EXPERIMENTS.md)覆盖 CNN–SNN、模块消融、七个基线及其门控校正，列出原始数据处理、训练、折外评价和结果路径。运行 `python scripts/bench/experiment.py list` 查看模型名。
+本项目用总路电流检测交流串联电弧，包含自有 CNN–SNN、七个对比骨干和动态输出校正。按工作目标选择入口：
 
-**论文复现入口** 见[从原始录波到训练与评估](docs/REPRODUCE.md)。公共五折的逐文件分配见[数据协议](docs/DATASETS.md#33-五折隔离)。
-
-**基于电流自同步与跨周波动态信息的交流串联电弧检测。** 批跑入口包含七个基线模型、可插拔动态输出校正模块和自有 CNN–SNN。`arc-project` 用于查询原有实例注册表，论文批跑使用 `scripts/bench/experiment.py`。
+| 我要做什么 | 从哪里开始 |
+|---|---|
+| 读代码、改模型、批量训练、导出指标 | [实验运行手册](docs/EXPERIMENTS.md)。`python scripts/bench/experiment.py list` 列出可批跑的方案。 |
+| 从原始录波重建输入、检查数据划分 | [原始数据重建](docs/REPRODUCE.md)、[公共数据逐文件划分](docs/DATASETS.md#33-五折隔离)。自采 CH6 的准备步骤在实验运行手册第 2 节。 |
+| 核对 user 账号的消融结果和完成情况 | [实验核查与适用范围](docs/USER_EXPERIMENT_AUDIT.md)、[表 04 的独立重训指标](releases/user_table04/metrics.csv)。 |
 
 > 当前数据范围：**最新已标注导出自采库468次，当前实验纳入462次＋公共Zenodo 5501527数据**。468次中含微波炉3次、台灯3次，按此前目标排除规则暂不纳入实验。
 
@@ -110,9 +112,9 @@ ArcFENet保留原数值重建及VMD不收敛记录；HYDRA采用原FD特征和�
 | ArcNet（`arcnet`） | 139,096 | 88.79 ± 0.34 | 1,357 | 67.77 ± 0.70 |
 | Arc-1DCNN（`arc1`） | 139,096 | 86.27 ± 2.12 | 1,357 | 70.62 ± 0.93 |
 | RWHAM（`rwham`） | 139,096 | 89.99 ± 0.36 | 1,357 | 76.34 ± 1.69 |
-| 小波重构 ResNet50（`wavelet`） | 27,390 | 85.14 ± 7.04¹ | 243 | 62.28 ± 3.09 |
+| 小波重构 ResNet50（`wavelet`） | 27,390 | 86.75 ± 5.70 | 243 | 62.28 ± 3.09 |
 
-¹ 自采 Wavelet 有种子 0、1 的完整四折，其余七个单元格均有种子 0、1、2。两个阈值的原始及已有校正结果见[逐种子指标](releases/four_baselines/metrics.csv)，权重导入与调用见[实验手册](docs/EXPERIMENTS.md#四个补充基线的归档)。
+各单元格均包含种子 0、1、2。两个阈值的原始及已有校正结果见[逐种子指标](releases/four_baselines/metrics.csv)，权重导入与调用见[实验手册](docs/EXPERIMENTS.md#四个补充基线的归档)。
 
 <!-- BEGIN VERIFIED_EXPERIMENTS -->
 

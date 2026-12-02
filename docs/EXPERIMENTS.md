@@ -2,6 +2,16 @@
 
 从仓库根目录执行命令。服务器配置为 `configs/bench/server.json`。训练输出写入当前项目的 `outputs/bench/`，原始录波、输入归档、旧权重均可只读挂载。
 
+## 按职责定位代码
+
+| 工作环节 | 首先查看的文件 | 产生或读取的内容 |
+|---|---|---|
+| 配置、批量调度 | `configs/bench/server.json`、`scripts/bench/experiment.py` | 数据及环境路径、模型 × 种子 × 折的任务 |
+| 准备和加载 | `scripts/bench/ch6/`、`scripts/bench/prepare_baselines.py`、`scripts/bench/cohort.py` | 窗口身份、标签、输入张量、训练与测试行号 |
+| 自有模型训练 | `scripts/bench/native.py`、`scripts/bench/variants.py` | 选用前端、组装消融网络、执行内外折训练 |
+| 基线训练与校正 | `scripts/bench/baseline.py`、`scripts/bench/correction.py` | 骨干权重、训练折内拟合的校正头、留出预测 |
+| 指标与结果 | `scripts/bench/evaluate.py`、`releases/` | 合并各外折、计算各随机种子指标、查看已收录的结果 |
+
 ## 1. 选择模型和实验
 
 | 在命令中使用的名称 | 实现和修改位置 |
@@ -85,9 +95,9 @@ $PY "$BENCH" evaluate --models $MODELS --datasets self public --corrected --csv 
 ```bash
 python scripts/bench/import_four.py
 python scripts/bench/experiment.py evaluate --runs-root outputs/user_four_baselines --datasets public --models arcnet arc1 rwham wavelet --seeds 0 1 2 --threshold .8
-python scripts/bench/experiment.py evaluate --runs-root outputs/user_four_baselines --datasets self --models wavelet --seeds 0 1 --threshold .8
+python scripts/bench/experiment.py evaluate --runs-root outputs/user_four_baselines --datasets self --models wavelet --seeds 0 1 2 --threshold .8
 ```
 
 本地权重位于 `outputs/user_four_baselines/<self或public>/original/<模型>/s<种子>/f<折>/outer/fit/`。ArcNet 和 Wavelet 使用 Keras 的 `model.keras`，另两种使用 PyTorch 的 `model.pt`。同一折的 `outer/held_predictions.npz` 保存原始输出。存在校正结果时，`corrected/held_predictions.npz` 保存校正概率，`--corrected` 可直接评价。各文件的源位置、目标位置和 SHA-256 见 `outputs/user_four_baselines/files.csv`。源归档中部分校正头指向访问受限的文件，清单见 `unavailable_heads.csv`。
 
-[逐种子指标](../releases/four_baselines/metrics.csv)纳入两个数据集上覆盖全部外折的种子，包含阈值 0.5 和 0.8。自采 Wavelet 的两个原始输出种子由逐折留出预测汇总，目前没有导入该模型自采队列的校正后结果。重新训练使用前述 `run` 命令。模型大权重留在本机的 outputs 下。
+[逐种子指标](../releases/four_baselines/metrics.csv)纳入两个数据集上覆盖全部外折的种子，包含阈值 0.5 和 0.8。自采 Wavelet 的三个原始输出种子由逐折留出预测汇总，目前没有导入该模型自采队列的校正后结果。重新训练使用前述 `run` 命令。模型大权重留在本机的 outputs 下。
