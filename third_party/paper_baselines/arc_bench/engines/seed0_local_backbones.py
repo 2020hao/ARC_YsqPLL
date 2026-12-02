@@ -5,6 +5,7 @@ or checkpoint paths are modified. Raw logits are extracted before softmax.
 """
 from functools import lru_cache
 from pathlib import Path
+import os
 import hashlib
 import time
 import numpy as np
@@ -21,7 +22,9 @@ def tensorflow():
 @lru_cache(maxsize=32)
 def array(data, name):
     spec = read(Path(data)/'arrays.json')[name]
-    return np.load(spec['path'], mmap_mode='r', allow_pickle=False)
+    folder = os.environ.get('ARC_PORTABLE_ARRAYS')
+    path = Path(folder) / (spec['sha256'] + '.npy') if folder else Path(spec['path'])
+    return np.load(path, mmap_mode='r', allow_pickle=False)
 
 
 @lru_cache(maxsize=32)

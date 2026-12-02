@@ -1,0 +1,97 @@
+{
+  "public/original/arc1": {
+    "arrays": {
+      "raw_100khz": "d125a698eeb9146053c809e529fefcd95b575d9b9c3f760bd5a2a30e02ac054b"
+    },
+    "ready": "1e02a5ed4a3b654eb2cb41e0df0b94180f1c41dd87618b6d95130cdb3b64c7f1"
+  },
+  "public/original/arcnet": {
+    "arrays": {
+      "inputs": "dfc761c636ceabf85f2f1ac570a86d4dbd76ca4308c583263089e6df1f76aa37"
+    },
+    "ready": "59a58fe68a5f2a90a04aad52f90e40a338da579ca491e3b2fd9311f5f5221260"
+  },
+  "public/original/fenet": {
+    "arrays": {
+      "hzy_rgb": "28b8db1a1d40d8a438b8036e035e09fe21351fd35d61570f2a543e0fd7bd4992"
+    },
+    "ready": "d7d9678903c934c92ce9df130a23b43710dbc53862947eb36a1837fff93d55dc",
+    "feature_x": "603cb75fec4e3551644e9b52a349f67a03790518ee69d4381533adeca6fb6e9a"
+  },
+  "public/original/fusion": {
+    "arrays": {
+      "fusion_temporal": "54a03e7eedbee484b3daddcaaeef03f935bf9848317a8dc74d77aae8f3164d8a",
+      "fusion_spectrum": "6cf038e2b54939b9d79f03cc1a402c1212a7dd36516b57e8f15c5abdf1bcb068"
+    },
+    "ready": "aa67a3a14ecf52ba50aaf3db641fcab2e977b558103fa7a0192dede9ef19b5fd"
+  },
+  "public/original/hydra": {
+    "arrays": {
+      "hydra_50k": "c3183f14af3f88fece750442ae485fc71a3c17003c2d5150a21f432f2bf49d87"
+    },
+    "ready": "45f2e3d363ffb076aacc8790b0d2a7c58b9249cece0375fe98e66b05a9fa018e",
+    "feature_x": "b3b3684f39d9386020b312f92b449d17862c6a8a81b237bffc949b14442c3e2b",
+    "times_sha256": "e004ec7a1cf324317657360f0158e0c0d233fd30458c8d40c99df7d40c67156c"
+  },
+  "public/original/rwham": {
+    "arrays": {
+      "raw_100khz": "d125a698eeb9146053c809e529fefcd95b575d9b9c3f760bd5a2a30e02ac054b"
+    },
+    "ready": "d78cf2e354d8ddf525bc8b3362bd947fd11804d34feb7a69226dc6ccc192bfe0",
+    "feature_x": "c78b7d4c06df45039d35ac7faa3ee93658e26a7c7b71b4f8fc04389c42b26825"
+  },
+  "public/original/wavelet": {
+    "arrays": {
+      "waves": "6369f8d60c50ec1721d284c15b8fffc41c3316fe1071ceb5619ba891892a13af"
+    },
+    "ready": "37af853edf5c3addca7271c04ea49c6443d3cbd174c8b38d72b6e80ab548f5ce",
+    "feature_x": "7b094e0c742d0acfe4e805bd6b66cb619a89e1ed37dd5f4b82f4556899317438"
+  },
+  "self/original/arc1": {
+    "arrays": {
+      "raw_100khz": "284709ef3827db1ba212056ba5356363b906bb9a51191cdbbfc72255ec4dc440"
+    },
+    "ready": "79ec758e57781814807c23be45455d37a6642b7b3f48ccd8f4f32b320b7db529"
+  },
+  "self/original/arcnet": {
+    "arrays": {
+      "inputs": "0e3e56a5b5796a9c6cf1361b121657cbed37f35f369ee0ae0efbd041a43f61cc"
+    },
+    "ready": "86ca60535d6a8a32245d08182cae912b642f08a5e5b49b3184a4bf80014af73e"
+  },
+  "self/original/fenet": {
+    "arrays": {
+      "fenet_250k": "fe84f88bc2864063f7e257c4e4bf9b116b9d273d8af694f7b581f6cac42a2dff"
+    },
+    "ready": "3fe6ca0286058f1678d3d390396b7f2fc418a5ea9f87435037246b464e41b1e1",
+    "feature_x": "68ad66e992a51bccd355572348f66119c58d620d919eedb50c052a4677da2e84"
+  },
+  "self/original/fusion": {
+    "arrays": {
+      "fusion_spectrum": "7b6e5aee85a65e54ed3109de4181da6047ab039d7a5a56b526d7cf7c6f2d3aab",
+      "fusion_temporal": "1708f1422d074506025dd330e243bd788403e0753c11b6ce37080fbc6e09c3a6"
+    },
+    "ready": "04b061c9a6d4f20b88ea87d5febe9b5b5093c20f6a17948f98b6a2a48a64650f"
+  },
+  "self/original/hydra": {
+    "arrays": {
+      "hydra_50k": "dcf61869127152cf51a64ad23002bb1f159439d33dc7bd171b9939f87b2632ef"
+    },
+    "ready": "4b99c45ed1e2dd557a3ea78b38f8130e3b720b0ce600bb08527038fa81990f58",
+    "feature_x": "c75115f9d6e46909b446f3ef53fd8c2b0b27ac25b54f2dd1e5bfe6bff547b8c2"
+  },
+  "self/original/rwham": {
+    "arrays": {
+      "raw_100khz": "284709ef3827db1ba212056ba5356363b906bb9a51191cdbbfc72255ec4dc440"
+    },
+    "ready": "8473a3a70184cbe3c15d3a8df6a0dbb0647f87a62091ebb9087870c81e173fa0",
+    "feature_x": "24afba2c7a32f4a4e8e1296d9d39958e961e0d389d5d2cb7dd9c301ed37e0a36"
+  },
+  "self/original/wavelet": {
+    "arrays": {
+      "waves": "96abdf6990b4c31a7b22c40ba08950e5244240631d6d2015b605001fe8283d8e"
+    },
+    "ready": "2fe4e044709611796f043a74971e490d8754c9d058c0debc603bfe2025d07b33",
+    "feature_x": "5b7e93b0838dec5d6e819bdc0f5d2baabfd725830de8a9490ef275495c694ddc"
+  }
+}

@@ -198,8 +198,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--recordings',type=Path,required=True)
     parser.add_argument('--annotations',type=Path,required=True)
+    parser.add_argument('--output', type=Path, default=boot.ROOT/'outputs/map_input_calibration_20261105/data/zenodo5501527')
     args = parser.parse_args()
-    prepare(args.recordings,args.annotations,boot.ROOT/'outputs/map_input_calibration_20261105/data/zenodo5501527')
+    prepare(args.recordings,args.annotations,args.output)
 
 
 if __name__=='__main__':

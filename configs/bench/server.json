@@ -1,5 +1,6 @@
 {
   "public_native": "/data/hzy/experiments/ARC_model/outputs/map_input_calibration_20261105/data/zenodo5501527",
+  "table04_public": "/home/user/arc-training/project/artifacts/supplementary_ablations_20261130/core_ablations_hzy_summary_fixed_20261201/cache",
   "self_native": "/home/user/arc-training/project/artifacts/table3_nine_ch6_seed012_20261130/data/self462_CH6",
   "self_frontends": "/home/user/arc-training/project/artifacts/supplementary_ablations_20261130/module3_frontend/cache",
   "baseline_inputs": "/home/user/arc-training/project/artifacts/paper_seed012_completion_20261201/data",

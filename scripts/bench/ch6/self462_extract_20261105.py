@@ -421,10 +421,19 @@ def main():
     ap.add_argument("--manifest", required=True)
     ap.add_argument("--output", required=True)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--recordings-root", type=Path, help="Relocate the 462 BINs by unique basename")
     a = ap.parse_args()
     out = Path(a.output)
     out.mkdir(parents=True, exist_ok=True)
     rows = list(csv.DictReader(open(a.manifest, encoding="utf-8-sig")))
+    if a.recordings_root:
+        lookup = {}
+        for file in a.recordings_root.rglob("NET9770_114*.bin"):
+            if file.name in lookup:
+                raise ValueError(f"Duplicate BIN basename: {file.name}")
+            lookup[file.name] = file
+        for row in rows:
+            row["bin_114"] = str(lookup[Path(row["bin_114"]).name])
     (out / "feature_names.json").write_text(json.dumps(FEATURE_NAMES))
     receipts = []
     with ProcessPoolExecutor(a.workers) as pool:

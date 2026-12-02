@@ -4,6 +4,7 @@
 
 | 我要做什么 | 从哪里开始 |
 |---|---|
+| **在另一台机器从 BIN/DAT 复现实验，或从冻结输入重新训练** | **[双库复现与数据交付手册](docs/PORTABLE_REPRODUCTION.md)**。最近独立表 04 的自采数据使用 CH6、125,050 窗，历史 CH0 主表使用 125,051 窗。 |
 | 读代码、改模型、批量训练、导出指标 | [实验运行手册](docs/EXPERIMENTS.md)。`python scripts/bench/experiment.py list` 列出可批跑的方案。 |
 | 从原始录波重建输入、检查数据划分 | [原始数据重建](docs/REPRODUCE.md)、[公共数据逐文件划分](docs/DATASETS.md#33-五折隔离)。自采 CH6 的准备步骤在实验运行手册第 2 节。 |
 | 核对 user 账号的消融结果和完成情况 | [实验核查与适用范围](docs/USER_EXPERIMENT_AUDIT.md)、[表 04 的独立重训指标](releases/user_table04/metrics.csv)。 |

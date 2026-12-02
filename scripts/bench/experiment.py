@@ -30,6 +30,8 @@ def train(dataset, model, seed, fold, gpu, stages):
         ARC_RUNTIME_CONFIG=str(PATHS["baseline_runtime"]),
         PYTHONPATH=os.pathsep.join(map(str, [ROOT / "src", PATHS["baseline_engine"]])),
     )
+    if "portable_arrays" in PATHS:
+        env["ARC_PORTABLE_ARRAYS"] = str(PATHS["portable_arrays"])
     folder = PATHS["output"] / "logs" / dataset / model / f"s{seed}_f{fold}"
     folder.mkdir(parents=True, exist_ok=True)
     with (folder / "worker.lock").open("a") as lock:
@@ -40,7 +42,8 @@ def train(dataset, model, seed, fold, gpu, stages):
                 if native
                 else ["baseline.py", dataset, "original", model, seed, fold, stage]
             )
-            cmd = [str(PATHS[f"python_{engine}"]), "-u", str(HERE / args[0]), *map(str, args[1:])]
+            stage_engine = "torch" if stage == "corrected" else engine
+            cmd = [str(PATHS[f"python_{stage_engine}"]), "-u", str(HERE / args[0]), *map(str, args[1:])]
             log = folder / f"{stage}.log"
             print(f"{dataset} {model} seed={seed} fold={fold} {stage} → {log}", flush=True)
             with log.open("a") as stream:
@@ -54,7 +57,7 @@ def main():
     p.add_argument("--datasets", nargs="+", choices=FOLDS, default=list(FOLDS))
     p.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
     p.add_argument("--folds", nargs="+", type=int)
-    p.add_argument("--gpu", type=int, choices=[1, 2, 3], default=1)
+    p.add_argument("--gpu", type=int, default=1)
     p.add_argument(
         "--stages", nargs="+", choices=["outer", "inner_0", "inner_1"], default=["outer"]
     )
@@ -69,6 +72,8 @@ def main():
     )
     p.add_argument("--csv", type=Path, help="Save seed metrics plus a companion mean/SD CSV")
     args = p.parse_args()
+    if args.gpu < 0:
+        p.error("GPU index must be nonnegative")
     if args.csv and args.action != "evaluate":
         p.error("--csv requires evaluate")
     if args.corrected and (not set(args.models) <= set(BASELINES)):
