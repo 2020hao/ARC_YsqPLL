@@ -1,0 +1,1 @@
+"""Project algorithm role namespace."""

@@ -146,7 +146,7 @@ def run_job(j,cfg):
    torch.save(current.state_dict(),d/f'{arm}_model.pt');results[arm]=cycle_metrics(table.iloc[test].label.to_numpy(),prob,table.iloc[test].condition_key.to_numpy())
  save(d/'calibration.json',fits);save(d/'metrics.json',results)
  files=['inner_OOF.npz','calibration.json','metrics.json']+[f'{a}_{kind}' for a in arms for kind in ('predictions.npz','model.pt')]
- save(d/'COMPLETE.json',dict(status='complete',job=j,parameters=8249,extra_inference_parameters=0,threshold=.5,physical_gpu=os.environ['CUDA_VISIBLE_DEVICES'],folded_logit_max_abs_error=fold_error,source_outer=str(src),hashes={n:sha(d/n) for n in files}))
+ save(d/'COMPLETE.json',dict(status='complete',job=j,parameters=sum(p.numel() for p in net.parameters()),extra_inference_parameters=0,threshold=.5,physical_gpu=os.environ['CUDA_VISIBLE_DEVICES'],folded_logit_max_abs_error=fold_error,source_outer=str(src),hashes={n:sha(d/n) for n in files}))
  del net,xp,mp,sp;gc.collect();torch.cuda.empty_cache();print('COMPLETE',j,'calibration',[(k,round(v['scale'],3),round(v['bias'],3)) for k,v in fits.items()],flush=True)
 
 def worker(gpu):

@@ -1,0 +1,14 @@
+{
+  "public_native": "/data/hzy/experiments/ARC_model/outputs/map_input_calibration_20261105/data/zenodo5501527",
+  "self_native": "/home/user/arc-training/project/artifacts/table3_nine_ch6_seed012_20261130/data/self462_CH6",
+  "self_frontends": "/home/user/arc-training/project/artifacts/supplementary_ablations_20261130/module3_frontend/cache",
+  "baseline_inputs": "/home/user/arc-training/project/artifacts/paper_seed012_completion_20261201/data",
+  "baseline_engine": "third_party/paper_baselines",
+  "baseline_runtime": "/home/user/arc-training/project/artifacts/paper_seed012_completion_20261201/runtime.json",
+  "python_native": "/data/hzy/conda/envs/NILMFormer/bin/python",
+  "python_torch": "/home/user/arc-training/venv/bin/python",
+  "python_tf": "/home/user/arc-training/tf_arcnet_venv/bin/python",
+  "output": "outputs/bench",
+  "source_archive": "/home/user/arc-training/project/artifacts",
+  "self_baseline_source": "/home/user/arc-training/self_seven_hzy_seed0_tv_20261117_v1"
+}

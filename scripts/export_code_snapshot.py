@@ -10,6 +10,11 @@ import shutil
 ROOT = Path(__file__).resolve().parents[1]
 PATTERNS = [
     "docs/REPRODUCE.md",
+    "docs/EXPERIMENTS.md",
+    "scripts/bench/**/*.py",
+    "configs/bench/server.json",
+    "third_party/paper_baselines/**/*.py",
+    "third_party/paper_baselines/README.md",
     "scripts/reproduction/*.py",
     "scripts/real_arc_reference_evidence_20261031.py",
     "scripts/validate_locked_dual_20261030.py",
