@@ -37,7 +37,9 @@ def evaluate(dataset, model, seed, root, threshold, corrected=False):
             np.testing.assert_array_equal(ids, expected)
             np.testing.assert_array_equal(pred["labels"], labels[ids])
             scores = (
-                pred["probability"] if model in NATIVE else expit(pred["margin"].astype(np.float64))
+                pred["probability"]
+                if "probability" in pred
+                else expit(pred["margin"].astype(np.float64))
             )
             if (
                 scores.shape != ids.shape

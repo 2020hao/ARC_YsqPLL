@@ -77,3 +77,17 @@ $PY "$BENCH" evaluate --models $MODELS --datasets self public --corrected --csv 
 | 评价脚本 | `scripts/bench/evaluate.py` 重组全部外折，`src/arc_model/evaluation/cycle_metrics.py` 计算指标 |
 
 每次评价逐折核对预测文件的索引、顺序和标签，然后把外折留出样本拼回。导出的 CSV 每行对应一个种子，伴随的 `_summary.csv` 给出跨种子均值与样本标准差。单种子标准差留空。Accuracy、Recall、FPR、F1 为 0–1 的比例；`BAcc_condition` 对工况等权，`BAcc_pooled` 对全体样本计算。默认概率阈值 0.5，可显式传 `--threshold 0.8`。基线 margin 先做 sigmoid，阈值 0.5 对应原始 margin 为 0。原生模型和基线可分别用 `--runs-root` 读取兼容布局的已有训练结果。
+
+### 四个补充基线的归档
+
+从 user 的 `paper_seed012_completion_20261201` 导入 ArcNet、Arc-1DCNN、RWHAM 和 Wavelet ResNet50。导入器逐文件比较四个模型的 Python 源码，核对外折预测的样本索引和真实标签，将训练权重复制到本项目。原始归档另有 OOF 汇总时，逐窗口比对原始概率，再复算校正结果。
+
+```bash
+python scripts/bench/import_four.py
+python scripts/bench/experiment.py evaluate --runs-root outputs/user_four_baselines --datasets public --models arcnet arc1 rwham wavelet --seeds 0 1 2 --threshold .8
+python scripts/bench/experiment.py evaluate --runs-root outputs/user_four_baselines --datasets self --models wavelet --seeds 0 1 --threshold .8
+```
+
+本地权重位于 `outputs/user_four_baselines/<self或public>/original/<模型>/s<种子>/f<折>/outer/fit/`。ArcNet 和 Wavelet 使用 Keras 的 `model.keras`，另两种使用 PyTorch 的 `model.pt`。同一折的 `outer/held_predictions.npz` 保存原始输出。存在校正结果时，`corrected/held_predictions.npz` 保存校正概率，`--corrected` 可直接评价。各文件的源位置、目标位置和 SHA-256 见 `outputs/user_four_baselines/files.csv`。源归档中部分校正头指向访问受限的文件，清单见 `unavailable_heads.csv`。
+
+[逐种子指标](../releases/four_baselines/metrics.csv)纳入两个数据集上覆盖全部外折的种子，包含阈值 0.5 和 0.8。自采 Wavelet 的两个原始输出种子由逐折留出预测汇总，目前没有导入该模型自采队列的校正后结果。重新训练使用前述 `run` 命令。模型大权重留在本机的 outputs 下。
